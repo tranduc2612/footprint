@@ -245,12 +245,14 @@ export function useLanguage() {
 const placeNames: Record<string, string> = {
   'Ninh Bình': 'Ninh Binh',
   'Hạ Long': 'Ha Long',
+  'Huế': 'Hue',
 }
 
 const regionNames: Record<string, string> = {
   'Ninh Bình': 'Ninh Binh',
   'Lào Cai': 'Lao Cai',
   'Quảng Ninh': 'Quang Ninh',
+  'Huế': 'Hue',
 }
 
 export function localizedPlace(name: string, language: Language) {

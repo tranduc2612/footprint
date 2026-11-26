@@ -21,12 +21,12 @@ This is a React 19 and TypeScript single-page application built with Vite and Re
 
 ## Content and Media Rules
 
-- Keep album media in `public/media/`; reference it from `archive.json` with paths such as `/media/ninhbinh-2026/photo.jpg`.
+- Keep album media in `public/media/`; reference it from `archive.json` with paths such as `/media/ninhbinh-2026/photo.avif`.
 - Put home hero imagery in `public/media/home-pic/` and set `heroImage` in `archive.json`.
 - Put selected highlight imagery in `public/media/memorable/` and list it in `gallery`. The `gallery` list drives the memorable slider; it is intentionally curated rather than auto-populated from trip photos.
 - Put trip photos in the matching trip folder. Update that visit's `cover` and `images` fields in `archive.json` when the displayed set changes.
 - Update `places`, trip metadata, and aggregate `stats` in `archive.json` when adding trips or locations.
-- Prefer JPEG, PNG, or WebP for browser compatibility. Do not leave redundant originals when the archive no longer references them and the user has requested cleanup.
+- All album media is AVIF: longest edge at most 2048px, quality 0.65, with all metadata (EXIF, GPS) stripped and orientation applied to the pixels. Convert new photos with `scripts/convert-photo.swift` (macOS ImageIO); do not export AVIF with `sips`, which drops orientation and keeps GPS. Output dimensions must be even: an odd width or height produces an AVIF without the `miaf` brand that Chrome does not display (the script crops 1px to avoid this). Use lowercase, hyphenated file names. Do not leave redundant originals when the archive no longer references them and the user has requested cleanup.
 - Trip IDs should end in an ISO date (`...-YYYY-MM-DD`); date helpers use this suffix for English formatting.
 - Keep source-language copy in `archive.json` in Vietnamese. Add translated UI strings, English place names, and localized image descriptions in `language.tsx`.
 - When adding user-visible text or accessible labels, provide both Vietnamese and English. Keep the brand name “Dấu Chân” unchanged.

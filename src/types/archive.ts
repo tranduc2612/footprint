@@ -8,6 +8,7 @@ export type Visit = {
   images: string[]
   videos: number
   cover: string
+  coverPosition?: string
   note: string
 }
 

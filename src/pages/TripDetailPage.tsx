@@ -43,6 +43,8 @@ export default function TripDetailPage() {
   const location = useLocation()
   const visit = visits.find((item) => item.id === tripId)
   const [selectedMoment, setSelectedMoment] = useState<number | null>(null)
+  const [portraitCover, setPortraitCover] = useState<string | null>(null)
+  const isPortraitCover = Boolean(visit && portraitCover === visit.cover)
   const place = visit ? localizedPlace(visit.place, language) : ''
   const region = visit ? localizedRegion(visit.region, language) : ''
   const title = visit ? localizedTripTitle(visit.place, language) : ''
@@ -113,8 +115,19 @@ export default function TripDetailPage() {
           </div>
         </section>
 
-        <figure className="trip-cover">
-          <img src={visit.cover} alt={`${place}: ${title}`} fetchPriority="high" />
+        <figure className={`trip-cover${isPortraitCover ? ' is-portrait' : ''}`}>
+          {isPortraitCover && <img className="trip-cover-backdrop" src={visit.cover} alt="" aria-hidden="true" />}
+          <img
+            className="trip-cover-image"
+            src={visit.cover}
+            alt={`${place}: ${title}`}
+            fetchPriority="high"
+            onLoad={(event) => {
+              const image = event.currentTarget
+              if (image.naturalHeight > image.naturalWidth) setPortraitCover(visit.cover)
+            }}
+            style={!isPortraitCover && visit.coverPosition ? { objectPosition: visit.coverPosition } : undefined}
+          />
           <figcaption><span>{place}</span><span>{date}</span></figcaption>
         </figure>
 

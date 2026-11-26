@@ -38,7 +38,14 @@ Metadata của album nằm trong [`src/content/archive.json`](src/content/archiv
 - Khi thêm địa điểm mới, cập nhật cả `places` và dữ liệu chuyến đi liên quan. Tọa độ bản đồ dùng `latitude` và `longitude`.
 - `stats` trong `archive.json` cung cấp số địa điểm, chuyến đi và khoảnh khắc hiển thị ở phần tổng quan.
 
-Ảnh JPEG, PNG và WebP phù hợp để hiển thị trên web. Khi thêm một chuyến đi, giữ `id` ở dạng có ngày ISO cuối chuỗi, ví dụ `ninhbinh-2026-03-21`; ứng dụng dùng ngày này để định dạng ngày trong tiếng Anh.
+Toàn bộ ảnh dùng định dạng AVIF, cạnh dài tối đa 2048px, chất lượng 0.65 và đã bỏ metadata (EXIF, GPS). Chuyển ảnh mới từ điện thoại bằng script có sẵn (chỉ chạy trên macOS):
+
+```bash
+swiftc -O scripts/convert-photo.swift -o /tmp/convert-photo
+/tmp/convert-photo IMG_1234.HEIC public/media/<thu-muc>/img-1234.avif avif 0.65 2048
+```
+
+Khi thêm một chuyến đi, giữ `id` ở dạng có ngày ISO cuối chuỗi, ví dụ `ninhbinh-2026-03-21`; ứng dụng dùng ngày này để định dạng ngày trong tiếng Anh.
 
 ## Bản dịch
 

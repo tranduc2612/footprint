@@ -20,7 +20,7 @@ export default function AlbumCard({ visit, index }: AlbumCardProps) {
   return (
     <article className={`album-card album-card-${index % 3}`} data-reveal>
       <Link className="album-cover" to={`/trips/${visit.id}`} onClick={rememberScrollPosition} aria-label={t.openTrip(title, place)}>
-        <img src={visit.cover} alt={`${visit.place}: ${visit.title}`} loading="lazy" />
+        <img src={visit.cover} alt={`${visit.place}: ${visit.title}`} loading="lazy" style={visit.coverPosition ? { objectPosition: visit.coverPosition } : undefined} />
         <span className="cover-shade" />
         <span className="cover-open" aria-hidden="true">↗</span>
         <span className="cover-media"><span aria-hidden="true">▧</span> {t.mediaCount(visit.images.length, visit.videos)}</span>

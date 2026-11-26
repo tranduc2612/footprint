@@ -216,7 +216,11 @@ h2 { max-width: 760px; margin: 0; font-size: clamp(48px, 6vw, 80px); letter-spac
 .trip-cover { position: relative; overflow: hidden; height: clamp(320px, 52vw, 610px); margin: 0; border-radius: 24px; background: #d7dbe1; }
 .trip-cover::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(19 24 32 / 55%)); content: ''; pointer-events: none; }
 .trip-cover img { width: 100%; height: 100%; object-fit: cover; }
-.trip-cover figcaption { position: absolute; right: clamp(18px, 3vw, 34px); bottom: clamp(18px, 3vw, 30px); left: clamp(18px, 3vw, 34px); z-index: 1; display: flex; justify-content: space-between; gap: 12px; color: white; font-size: 13px; font-weight: 600; text-shadow: 0 1px 8px rgb(0 0 0 / 35%); }
+.trip-cover.is-portrait { height: clamp(420px, 78vh, 760px); }
+.trip-cover.is-portrait .trip-cover-image { position: relative; z-index: 1; object-fit: contain; object-position: center; }
+.trip-cover-backdrop { position: absolute; inset: 0; transform: scale(1.12); filter: blur(32px) brightness(.82) saturate(1.1); }
+.trip-cover.is-portrait::after { z-index: 1; }
+.trip-cover figcaption { position: absolute; right: clamp(18px, 3vw, 34px); bottom: clamp(18px, 3vw, 30px); left: clamp(18px, 3vw, 34px); z-index: 2; display: flex; justify-content: space-between; gap: 12px; color: white; font-size: 13px; font-weight: 600; text-shadow: 0 1px 8px rgb(0 0 0 / 35%); }
 .trip-gallery-section { padding-top: 82px; }
 .trip-gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
 .trip-gallery-heading .eyebrow { margin-bottom: 14px; }
@@ -358,6 +362,7 @@ h2 { max-width: 760px; margin: 0; font-size: clamp(48px, 6vw, 80px); letter-spac
   .trip-intro { grid-template-columns: 1fr; gap: 24px; padding: 30px 0 25px; }
   .trip-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; gap: 16px 14px; }
   .trip-cover { height: min(68vw, 430px); border-radius: 19px; }
+  .trip-cover.is-portrait { height: auto; aspect-ratio: 3 / 4; max-height: 82vh; }
   .trip-gallery-section { padding-top: 58px; }
   .trip-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .trip-photo, .trip-photo-wide, .trip-photo-half, .trip-photo-third, .trip-photo-full { grid-column: span 1; aspect-ratio: .9; border-radius: 12px; }
