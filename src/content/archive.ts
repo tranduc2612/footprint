@@ -1,8 +1,9 @@
 import archiveJson from './archive.json'
-import type { ArchiveData } from '../types/archive'
+import { parseYouTubeId } from './youtube'
+import type { ArchiveData, ArchiveSource, Vlog } from '../types/archive'
 
 const assetPath = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
-const source = archiveJson as ArchiveData
+const source = archiveJson as ArchiveSource
 
 export const archive: ArchiveData = {
   ...source,
@@ -11,6 +12,14 @@ export const archive: ArchiveData = {
     ...visit,
     cover: assetPath(visit.cover),
     images: visit.images.map(assetPath),
+    vlogs: (visit.vlogs ?? []).flatMap((vlog): Vlog[] => {
+      const youtubeId = parseYouTubeId(vlog.url)
+      if (!youtubeId) {
+        if (import.meta.env.DEV) console.warn(`Link YouTube không hợp lệ trong chuyến ${visit.id}: ${vlog.url}`)
+        return []
+      }
+      return [{ ...vlog, youtubeId }]
+    }),
   })),
   gallery: source.gallery.map((moment) => ({ ...moment, src: assetPath(moment.src) })),
 }

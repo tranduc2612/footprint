@@ -37,13 +37,17 @@
   ],
   "visits": [
     {
-      "id": "hue-2026-11-07",
+      "id": "hue-2026-11-06",
+      "previousIds": [
+        "hue-2026-11-07"
+      ],
       "place": "Huế",
       "region": "Huế",
-      "title": "Một ngày ở Huế",
-      "date": "07 tháng 11, 2026",
+      "title": "2 ngày ở Huế",
+      "date": "06 – 09 tháng 11, 2026",
+      "endDate": "2026-11-09",
+      "stayDays": 2,
       "year": 2026,
-      "videos": 0,
       "cover": "/media/hue-2026/img-5674.avif",
       "coverPosition": "center 85%",
       "images": [
@@ -80,7 +84,24 @@
         "/media/hue-2026/img-0297.avif",
         "/media/hue-2026/img-0299.avif"
       ],
-      "note": "Ảnh từ chuyến đi Huế ngày 7 và 8 tháng 11 năm 2026."
+      "note": "Ảnh từ hành trình 6 đến 9 tháng 11 năm 2026, trong đó có 2 ngày ở Huế.",
+      "vlogs": [
+        {
+          "url": "https://youtu.be/aPJtfcPbrcA",
+          "title": "VivuVlog #1: Hành trình vào với Huế - Ngày 1",
+          "titleEn": "VivuVlog #1: Our journey to Hue - Day 1"
+        },
+        {
+          "url": "https://youtu.be/xndViwHBeA8",
+          "title": "VivuVlog #2: Hành trình vào với Huế - Ngày 2",
+          "titleEn": "VivuVlog #2: Our journey to Hue - Day 2"
+        },
+        {
+          "url": "https://youtu.be/39LjJt7zAlk",
+          "title": "VivuVlog #3: Kết thúc hành trình vào với Huế - Ngày 3",
+          "titleEn": "VivuVlog #3: Wrapping up our journey to Hue - Day 3"
+        }
+      ]
     },
     {
       "id": "ninhbinh-2026-03-21",
@@ -89,7 +110,6 @@
       "title": "Một ngày ở Ninh Bình",
       "date": "21 tháng 3, 2026",
       "year": 2026,
-      "videos": 0,
       "cover": "/media/ninhbinh-2026/357d942b-a19a-4cad-80af-f887c22bd0b2-23327-00000cbdfdf6f862.avif",
       "images": [
         "/media/ninhbinh-2026/01c80178-3f5e-4b63-b5c0-7f23e234fd7e-23327-00000cbdec776d41.avif",
@@ -118,7 +138,8 @@
         "/media/ninhbinh-2026/img-7425.avif",
         "/media/ninhbinh-2026/img-7442.avif"
       ],
-      "note": "Ảnh từ chuyến đi Ninh Bình ngày 21 tháng 3 năm 2026."
+      "note": "Ảnh từ chuyến đi Ninh Bình ngày 21 tháng 3 năm 2026.",
+      "vlogs": []
     },
     {
       "id": "sapa-2025-12-05",
@@ -127,7 +148,6 @@
       "title": "Một ngày ở Sa Pa",
       "date": "05 tháng 12, 2025",
       "year": 2025,
-      "videos": 0,
       "cover": "/media/sapa-2025/classicu-2025-12-05-171109-634.avif",
       "images": [
         "/media/sapa-2025/9badb2f2-e819-484d-853a-01f2bcf15c47-39399-000003c5d0edfc69.avif",
@@ -149,7 +169,8 @@
         "/media/sapa-2025/img-2086.avif",
         "/media/sapa-2025/img-2167.avif"
       ],
-      "note": "Ảnh từ chuyến đi Sa Pa ngày 5 tháng 12 năm 2025."
+      "note": "Ảnh từ chuyến đi Sa Pa ngày 5 tháng 12 năm 2025.",
+      "vlogs": []
     },
     {
       "id": "halong-2025-05-24",
@@ -158,7 +179,6 @@
       "title": "Một ngày ở Hạ Long",
       "date": "24 tháng 5, 2025",
       "year": 2025,
-      "videos": 0,
       "cover": "/media/halong-2025/img-8245.avif",
       "images": [
         "/media/halong-2025/img-1228.avif",
@@ -176,7 +196,8 @@
         "/media/halong-2025/img-8485.avif",
         "/media/halong-2025/img-8502.avif"
       ],
-      "note": "Ảnh từ chuyến đi Hạ Long ngày 24 tháng 5 năm 2025."
+      "note": "Ảnh từ chuyến đi Hạ Long ngày 24 tháng 5 năm 2025.",
+      "vlogs": []
     },
     {
       "id": "ninhbinh-2025-02-22",
@@ -185,7 +206,6 @@
       "title": "Một ngày ở Ninh Bình",
       "date": "22 tháng 2, 2025",
       "year": 2025,
-      "videos": 0,
       "cover": "/media/ninhbinh-2025-02/2aobor4nhry34cuqqwsbcvqzixxwx2tnvdd3y0x2.avif",
       "coverPosition": "center 75%",
       "images": [
@@ -201,10 +221,17 @@
         "/media/ninhbinh-2025-02/img-0926.avif",
         "/media/ninhbinh-2025-02/img-0927.avif"
       ],
-      "note": "Ảnh từ chuyến đi Ninh Bình ngày 22 tháng 2 năm 2025."
+      "note": "Ảnh từ chuyến đi Ninh Bình ngày 22 tháng 2 năm 2025.",
+      "vlogs": []
     }
   ],
   "gallery": [
+    {
+      "src": "/media/memorable/img-5674.avif",
+      "alt": "Cả nhóm trên bãi cỏ bên sông Hương",
+      "place": "Huế",
+      "date": "THÁNG 11, 2026"
+    },
     {
       "src": "/media/memorable/357d942b-a19a-4cad-80af-f887c22bd0b2-23327-00000cbdfdf6f862.avif",
       "alt": "Cả nhóm bên hồ và núi đá ở Ninh Bình",
@@ -224,8 +251,8 @@
       "date": "THÁNG 05, 2025"
     },
     {
-      "src": "/media/memorable/2aobor4nhysrni4hql3l83j6oqkc9mjb1rvrdspg.avif",
-      "alt": "Cả nhóm cùng tạo hình trái tim ở Ninh Bình",
+      "src": "/media/memorable/2aobor4nhuabqns9pbwbsjslgyuuak9hccqu1vg0.avif",
+      "alt": "Cả nhóm ghép tay thành trái tim lớn bên sông ở Ninh Bình",
       "place": "Ninh Bình",
       "date": "THÁNG 02, 2025"
     }

@@ -47,6 +47,19 @@ swiftc -O scripts/convert-photo.swift -o /tmp/convert-photo
 
 Khi thêm một chuyến đi, giữ `id` ở dạng có ngày ISO cuối chuỗi, ví dụ `ninhbinh-2026-03-21`; ứng dụng dùng ngày này để định dạng ngày trong tiếng Anh.
 
+## Thêm vlog YouTube
+
+Mỗi chuyến đi có danh sách `vlogs` trong `archive.json`. Chỉ cần dán link YouTube, tên video có thể bỏ trống:
+
+```json
+"vlogs": [
+  { "url": "https://youtu.be/abc123xyz00", "title": "Ngày đầu ở Huế", "titleEn": "Day one in Hue" },
+  { "url": "https://www.youtube.com/watch?v=def456uvw11" }
+]
+```
+
+Chuyến có từ hai video trở lên sẽ hiện danh sách tập dưới trình phát. Video chỉ được tải từ YouTube khi người xem bấm phát.
+
 ## Bản dịch
 
 Từ điển, bộ đổi ngôn ngữ và các hàm định dạng nằm trong [`src/content/language.tsx`](src/content/language.tsx). Tiếng Việt là ngôn ngữ mặc định. Khi bổ sung nội dung giao diện, hãy thêm bản dịch cho cả `vi` và `en`. Tên địa điểm tiếng Anh, mô tả ảnh tiêu biểu và cách định dạng ngày cũng được quản lý tại đây.

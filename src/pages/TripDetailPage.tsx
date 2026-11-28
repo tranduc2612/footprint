@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import MomentLightbox from '../components/MomentLightbox'
 import SiteFooter from '../components/SiteFooter'
+import TripVlogs from '../components/TripVlogs'
 import { visits } from '../content/archive'
-import { formattedTripDate, LanguageToggle, localizedPlace, localizedRegion, localizedTripTitle, useLanguage } from '../content/language'
+import { brandName, formattedTripDate, LanguageToggle, localizedPlace, localizedRegion, localizedTripTitle, tripDayCount, useLanguage } from '../content/language'
 import type { Moment } from '../types/archive'
 
 type TripPhotoLayout = 'full' | 'wide' | 'half' | 'third'
@@ -47,8 +48,8 @@ export default function TripDetailPage() {
   const isPortraitCover = Boolean(visit && portraitCover === visit.cover)
   const place = visit ? localizedPlace(visit.place, language) : ''
   const region = visit ? localizedRegion(visit.region, language) : ''
-  const title = visit ? localizedTripTitle(visit.place, language) : ''
-  const date = visit ? formattedTripDate(visit.id, language, visit.date) : ''
+  const title = visit ? localizedTripTitle(visit.place, language, tripDayCount(visit.id, visit.endDate), visit.stayDays) : ''
+  const date = visit ? formattedTripDate(visit.id, language, visit.date, visit.endDate) : ''
   const photoMoments: Moment[] = visit
     ? visit.images.map((image, index) => ({
       src: image,
@@ -60,12 +61,15 @@ export default function TripDetailPage() {
   const photoLayout = getTripPhotoLayout(visit?.images.length ?? 0)
 
   useEffect(() => {
-    document.title = visit ? `${place} — ${title} | ${t.documentTitle.split('|')[0].trim()}` : `${t.allTrips} | ${t.documentTitle.split('|')[0].trim()}`
-  }, [place, t.allTrips, t.documentTitle, title, visit])
+    document.title = visit ? `${place} — ${title} | ${brandName}` : `${t.missingAlbum} | ${brandName}`
+  }, [place, t.missingAlbum, title, visit])
 
   const returnState = location.state?.fromTrip ? undefined : { fromTrip: true, scrollToHash: '#album' }
 
   if (!visit) {
+    const renamedVisit = visits.find((item) => tripId && item.previousIds?.includes(tripId))
+    if (renamedVisit) return <Navigate to={`/trips/${renamedVisit.id}`} replace state={location.state} />
+
     return (
       <div className="site-shell trip-page">
         <header className="trip-topbar">
@@ -107,11 +111,16 @@ export default function TripDetailPage() {
             <p className="eyebrow"><span className="eyebrow-mark" aria-hidden="true">✳</span> {region.toLocaleUpperCase(language === 'vi' ? 'vi-VN' : 'en-US')} · {visit.year}</p>
             <h1 id="trip-title">{title}</h1>
             <p className="trip-note">{language === 'vi' ? visit.note : t.photoFromTrip(place, date)}</p>
+            {visit.vlogs.length > 0 && (
+              <button className="hero-link trip-vlog-link" type="button" onClick={() => document.getElementById('trip-vlogs')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+                <span aria-hidden="true">▶</span> {t.watchVlogs(visit.vlogs.length)}
+              </button>
+            )}
           </div>
           <div className="trip-facts" aria-label={t.tripFacts}>
             <div><span>{t.placeLabel}</span><strong>{place}</strong></div>
             <div><span>{t.duration}</span><strong>{date}</strong></div>
-            <div><span>{t.inAlbum}</span><strong>{t.mediaCount(visit.images.length, visit.videos)}</strong></div>
+            <div><span>{t.inAlbum}</span><strong>{t.mediaCount(visit.images.length, visit.vlogs.length)}</strong></div>
           </div>
         </section>
 
@@ -130,6 +139,8 @@ export default function TripDetailPage() {
           />
           <figcaption><span>{place}</span><span>{date}</span></figcaption>
         </figure>
+
+        <TripVlogs key={visit.id} vlogs={visit.vlogs} place={place} />
 
         <section className="trip-gallery-section" aria-labelledby="trip-gallery-title">
           <div className="trip-gallery-heading">

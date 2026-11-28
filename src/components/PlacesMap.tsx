@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react'
 import L from 'leaflet'
 import { MapContainer, Marker, TileLayer, Tooltip, useMap, ZoomControl } from 'react-leaflet'
 import type { Place } from '../types/archive'
-import { localizedPlace, localizedRegion, useLanguage } from '../content/language'
+import { localizedPlace, localizedPlaceWithRegion, useLanguage } from '../content/language'
 import 'leaflet/dist/leaflet.css'
 
 type PlacesMapProps = {
@@ -26,6 +26,20 @@ function createPlaceIcon(index: number, selected: boolean) {
     html: `<span class="places-map-marker${selected ? ' is-selected' : ''}">${String(index + 1).padStart(2, '0')}</span>`,
     iconSize: [38, 38],
     iconAnchor: [19, 19],
+  })
+}
+
+const archipelagoLabels = [
+  { key: 'paracelIslands', position: [16.5, 112] },
+  { key: 'spratlyIslands', position: [10, 114.3] },
+] as const
+
+function createArchipelagoIcon(label: string) {
+  const text = label.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
+  return L.divIcon({
+    className: 'places-map-archipelago-shell',
+    html: `<span class="places-map-archipelago">${text}</span>`,
+    iconSize: [0, 0],
   })
 }
 
@@ -90,19 +104,29 @@ export default function PlacesMap({ places, selectedPlace, onSelectPlace }: Plac
             url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
           <FitPlacesBounds places={mappablePlaces} />
-          <ZoomControl position="topright" zoomInTitle={t.zoomIn} zoomOutTitle={t.zoomOut} />
+          {archipelagoLabels.map(({ key, position }) => (
+            <Marker
+              key={key}
+              position={[position[0], position[1]]}
+              icon={createArchipelagoIcon(t[key])}
+              interactive={false}
+              keyboard={false}
+            />
+          ))}
+          <ZoomControl key={`zoom-${language}`} position="topright" zoomInTitle={t.zoomIn} zoomOutTitle={t.zoomOut} />
           {mappablePlaces.map((place) => {
             const placeIndex = places.indexOf(place)
             const selected = selectedPlace === place.name
 
             return (
               <Marker
-                key={place.name}
+                // Leaflet sets title/alt only when a marker is created, so remount markers when the language changes.
+                key={`${place.name}-${language}`}
                 position={[place.latitude, place.longitude]}
                 icon={createPlaceIcon(placeIndex, selected)}
                 eventHandlers={{ click: () => onSelectPlace(place.name) }}
                 keyboard
-                title={`${localizedPlace(place.name, language)}, ${localizedRegion(place.region, language)}`}
+                title={localizedPlaceWithRegion(place.name, place.region, language)}
                 alt={`${localizedPlace(place.name, language)}, ${t.mapTripCount(place.visits)}`}
               >
                 <Tooltip permanent direction="top" offset={[0, -14]} className="places-map-tooltip">

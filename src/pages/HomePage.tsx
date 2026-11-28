@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import AlbumCard from '../components/AlbumCard'
 import MomentLightbox from '../components/MomentLightbox'
 import PlacesMap from '../components/PlacesMap'
 import SiteFooter from '../components/SiteFooter'
 import { archive, moments, places, visits, years } from '../content/archive'
 import { formattedMonthYear, LanguageToggle, localizedMomentAlt, localizedPlace, localizedRegion, useLanguage } from '../content/language'
+
+// Elements that already played their reveal animation; React may rewrite their className on re-render.
+const revealedElements = new WeakSet<Element>()
 
 export default function HomePage() {
   const { language, t } = useLanguage()
@@ -21,6 +24,9 @@ export default function HomePage() {
   const momentsTrackRef = useRef<HTMLDivElement>(null)
   const momentDragRef = useRef<{ startX: number; startScrollLeft: number; pointerId: number; moved: boolean } | null>(null)
   const suppressMomentClickRef = useRef(false)
+  // While a button-triggered smooth scroll runs, slides passing by must not change the active index.
+  const momentScrollTargetRef = useRef<number | null>(null)
+  const momentScrollTimerRef = useRef(0)
 
   const filteredVisits = useMemo(
     () => visits.filter((visit) =>
@@ -62,7 +68,7 @@ export default function HomePage() {
     return () => { document.body.style.overflow = previousOverflow }
   }, [menuOpen])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     const targets = document.querySelectorAll<HTMLElement>('[data-reveal]')
 
@@ -75,13 +81,17 @@ export default function HomePage() {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
+          revealedElements.add(entry.target)
           entry.target.classList.add('is-visible')
           observer.unobserve(entry.target)
         }
       })
     }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' })
 
-    targets.forEach((target) => revealObserver.observe(target))
+    targets.forEach((target) => {
+      if (revealedElements.has(target)) target.classList.add('is-visible')
+      else revealObserver.observe(target)
+    })
     return () => {
       revealObserver.disconnect()
       document.documentElement.classList.remove('motion-ready')
@@ -122,11 +132,33 @@ export default function HomePage() {
       const current = entries
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-      if (current) setActiveMoment(Number((current.target as HTMLElement).dataset.slideIndex))
+      if (current && momentScrollTargetRef.current === null) setActiveMoment(Number((current.target as HTMLElement).dataset.slideIndex))
     }, { root: track, threshold: [0.55, 0.75] })
 
+    const finishProgrammaticScroll = () => {
+      if (momentScrollTargetRef.current === null) return
+      window.clearTimeout(momentScrollTimerRef.current)
+      setActiveMoment(momentScrollTargetRef.current)
+      momentScrollTargetRef.current = null
+    }
+    const cancelProgrammaticScroll = () => {
+      window.clearTimeout(momentScrollTimerRef.current)
+      momentScrollTargetRef.current = null
+    }
+
     slides.forEach((slide) => slideObserver.observe(slide))
-    return () => slideObserver.disconnect()
+    track.addEventListener('scrollend', finishProgrammaticScroll)
+    track.addEventListener('pointerdown', cancelProgrammaticScroll)
+    track.addEventListener('wheel', cancelProgrammaticScroll, { passive: true })
+    track.addEventListener('touchstart', cancelProgrammaticScroll, { passive: true })
+    return () => {
+      window.clearTimeout(momentScrollTimerRef.current)
+      slideObserver.disconnect()
+      track.removeEventListener('scrollend', finishProgrammaticScroll)
+      track.removeEventListener('pointerdown', cancelProgrammaticScroll)
+      track.removeEventListener('wheel', cancelProgrammaticScroll)
+      track.removeEventListener('touchstart', cancelProgrammaticScroll)
+    }
   }, [])
 
   const scrollTo = (id: string) => {
@@ -140,6 +172,10 @@ export default function HomePage() {
     const slide = track?.children.item(boundedIndex)
     if (track && slide) {
       const left = track.scrollLeft + slide.getBoundingClientRect().left - track.getBoundingClientRect().left
+      momentScrollTargetRef.current = boundedIndex
+      window.clearTimeout(momentScrollTimerRef.current)
+      // Fallback for browsers without `scrollend`, or when the track is already in place and never scrolls.
+      momentScrollTimerRef.current = window.setTimeout(() => { momentScrollTargetRef.current = null }, 900)
       track.scrollTo({ left, behavior: 'smooth' })
     }
     setActiveMoment(boundedIndex)
@@ -266,7 +302,7 @@ export default function HomePage() {
                 {years.map((year) => <option key={year} value={year}>{year}</option>)}
               </select>
             </div>
-            <p className="album-result"><span>{String(filteredVisits.length).padStart(2, '0')}</span> {t.tripCountSuffix}</p>
+            <p className="album-result"><span>{filteredVisits.length === 0 ? '0' : String(filteredVisits.length).padStart(2, '0')}</span> {t.tripCountSuffix}</p>
           </div>
 
           {filteredVisits.length > 0 ? (
@@ -293,10 +329,10 @@ export default function HomePage() {
           />
           <div className="place-list">
             {places.map((place, index) => (
-              <button className={`place-row ${activePlace === place.name ? 'is-selected' : ''}`} data-reveal key={place.name} type="button" onClick={() => { setActivePlace(place.name); scrollTo('album-toolbar') }} aria-pressed={activePlace === place.name}>
+              <button className="place-row" data-reveal key={place.name} type="button" onClick={() => { setActivePlace(place.name); scrollTo('album-toolbar') }} aria-pressed={activePlace === place.name}>
                 <span className="place-index">0{index + 1}</span>
                 <span className="place-name">{localizedPlace(place.name, language)}</span>
-                <span className="place-region">{localizedRegion(place.region, language)}</span>
+                <span className="place-region">{place.region === place.name ? '' : localizedRegion(place.region, language)}</span>
                 <span className="place-visits">{t.visitsCount(place.visits)}</span>
                 <span className="place-arrow" aria-hidden="true">↗</span>
               </button>

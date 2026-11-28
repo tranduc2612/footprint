@@ -18,7 +18,10 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Clip (not scroll) anything that slides in from outside the page, e.g. [data-reveal='right'] before it appears.
+   Both are needed: the root's value goes to the viewport, so only body actually clips. */
+html { overflow-x: clip; scroll-behavior: smooth; }
+body { overflow-x: clip; }
 body { min-width: 320px; min-height: 100vh; margin: 0; }
 button, select, a { font: inherit; }
 button { color: inherit; }

@@ -1,15 +1,32 @@
+export type VlogSource = {
+  url: string
+  title?: string
+  titleEn?: string
+}
+
+export type Vlog = VlogSource & {
+  youtubeId: string
+}
+
 export type Visit = {
   id: string
   place: string
   region: string
   title: string
   date: string
+  endDate?: string
+  stayDays?: number
+  previousIds?: string[]
   year: number
   images: string[]
-  videos: number
+  vlogs: Vlog[]
   cover: string
   coverPosition?: string
   note: string
+}
+
+export type VisitSource = Omit<Visit, 'vlogs'> & {
+  vlogs?: VlogSource[]
 }
 
 export type Moment = {
@@ -37,4 +54,8 @@ export type ArchiveData = {
   places: Place[]
   visits: Visit[]
   gallery: Moment[]
+}
+
+export type ArchiveSource = Omit<ArchiveData, 'visits'> & {
+  visits: VisitSource[]
 }
