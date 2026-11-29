@@ -100,7 +100,6 @@ export default function HomePage() {
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('#top, #album, #places, #moments'))
-    if (!('IntersectionObserver' in window)) return
 
     const syncActiveSection = () => {
       const markerY = window.innerHeight * 0.37
@@ -111,15 +110,26 @@ export default function HomePage() {
 
       if (current) setActiveSection(current.id || 'top')
     }
-    const sectionObserver = new IntersectionObserver(syncActiveSection, { threshold: 0, rootMargin: '-32% 0px -58% 0px' })
+    // Recompute on every scroll frame. An IntersectionObserver band only fires when a section enters or leaves it,
+    // which can happen before the section reaches the 37% marker (e.g. the dock's smooth scroll to #album).
+    let frame = 0
+    const scheduleSync = () => {
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(syncActiveSection)
+    }
 
-    sections.forEach((section) => sectionObserver.observe(section))
+    window.addEventListener('scroll', scheduleSync, { passive: true })
+    window.addEventListener('scrollend', syncActiveSection)
+    window.addEventListener('resize', scheduleSync)
     const initialSyncFrame = window.requestAnimationFrame(() => {
       window.requestAnimationFrame(syncActiveSection)
     })
     return () => {
+      window.cancelAnimationFrame(frame)
       window.cancelAnimationFrame(initialSyncFrame)
-      sectionObserver.disconnect()
+      window.removeEventListener('scroll', scheduleSync)
+      window.removeEventListener('scrollend', syncActiveSection)
+      window.removeEventListener('resize', scheduleSync)
     }
   }, [])
 

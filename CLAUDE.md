@@ -68,7 +68,7 @@ Các section theo thứ tự, mỗi section có id dùng cho điều hướng: `
 - State: `activePlace`, `activeYear` (`'all'` hoặc giá trị), `selectedMoment` (lightbox), `menuOpen`, `activeSection` (side dock), `activeMoment`, kéo chuột slider.
 - Bấm marker trên bản đồ hoặc hàng địa điểm → set `activePlace` rồi cuộn tới `album-toolbar`.
 - Hiệu ứng xuất hiện: phần tử có `data-reveal` (`left`/`right`/rỗng) nhận class `is-visible` qua IntersectionObserver; tôn trọng `prefers-reduced-motion`; class `motion-ready` trên `<html>`.
-- `activeSection` theo dõi bằng IntersectionObserver, mốc 37% chiều cao viewport.
+- `activeSection` tính lại mỗi khung hình khi cuộn (`scroll` qua rAF, `scrollend`, `resize`): section đang chứa mốc 37% chiều cao viewport. Không dùng IntersectionObserver với dải 32–42%: callback chỉ chạy khi section vào/ra dải, có thể trước khi chạm mốc 37%, nên bấm "Album" trên dock vẫn sáng ô "Đầu trang" (sửa 2026-11-29).
 - Slider moments: cuộn ngang native (scroll-snap) + kéo bằng chuột (pointer events, ngưỡng 6px, chặn click sau khi kéo) + nút trước/sau + chấm phân trang.
 - Nhãn menu "Places/Địa điểm" đang viết inline trong JSX thay vì nằm trong `copy`.
 
