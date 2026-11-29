@@ -2,7 +2,7 @@
   "stats": {
     "places": 4,
     "trips": 5,
-    "moments": 100
+    "moments": 101
   },
   "heroImage": "/media/home-pic/01c80178-3f5e-4b63-b5c0-7f23e234fd7e-23327-00000cbdec776d41.avif",
   "places": [
@@ -48,9 +48,10 @@
       "endDate": "2026-11-09",
       "stayDays": 2,
       "year": 2026,
-      "cover": "/media/hue-2026/img-5674.avif",
-      "coverPosition": "center 85%",
+      "cover": "/media/hue-2026/img-0299.avif",
+      "coverPosition": "center top",
       "images": [
+        "/media/hue-2026/img-3259.avif",
         "/media/hue-2026/img-3306.avif",
         "/media/hue-2026/img-3314.avif",
         "/media/hue-2026/img-3317.avif",
@@ -207,7 +208,7 @@
       "date": "22 tháng 2, 2025",
       "year": 2025,
       "cover": "/media/ninhbinh-2025-02/2aobor4nhry34cuqqwsbcvqzixxwx2tnvdd3y0x2.avif",
-      "coverPosition": "center 75%",
+      "coverPosition": "center top",
       "images": [
         "/media/ninhbinh-2025-02/2aobor4nhulfhlv84efgnn6bigpvndawtndiigoc.avif",
         "/media/ninhbinh-2025-02/2aobor4nhysrni4hql3l83j6oqkc9mjb1rvrdspg.avif",
