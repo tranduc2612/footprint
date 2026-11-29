@@ -8,7 +8,7 @@ File này bổ sung phần **hiểu sâu về cách code vận hành** để kh�
 
 ## Tóm tắt nhanh
 
-- Album ảnh du lịch của một nhóm bạn, SPA tĩnh (không backend), deploy GitHub Pages: https://tranduc2612.github.io/footprint-app/
+- Album ảnh du lịch của một nhóm bạn, SPA tĩnh (không backend), deploy GitHub Pages: https://tranduc2612.github.io/footprint/ (repo đổi tên từ `footprint-app` thành `footprint` ngày 2026-11-29)
 - Dữ liệu duy nhất: `src/content/archive.json`. Không có API, không có state toàn cục ngoài `LanguageProvider`.
 - Hiện có 4 địa điểm (Ninh Bình, Sa Pa, Hạ Long, Huế), 5 chuyến đi, 101 ảnh (`stats.moments` = tổng số ảnh của các chuyến: Huế 33 + 25 + 18 + 14 + 11).
 - Dependencies chính: React 19, react-router-dom 7, leaflet + react-leaflet 5, Vite 8, TypeScript 6, ESLint 10. Không có thư viện UI hay CSS framework; CSS viết tay.
@@ -23,7 +23,7 @@ archive.json ──► content/archive.ts ──► pages/* và components/*
 
 - `archive.ts` export `archive`, `visits`, `places`, `moments` (= `gallery`), `years` (năm giảm dần, lấy từ visits).
 - Kiểu dữ liệu: `src/types/archive.ts` (`Visit`, `Moment`, `Place`, `ArchiveData`). Thêm field vào JSON thì cập nhật type ở đây.
-- `main.tsx` đặt `BrowserRouter basename={import.meta.env.BASE_URL}`; `vite.config.ts` chỉ dùng base `/footprint-app/` khi `GITHUB_ACTIONS === 'true'`, chạy local là `/`.
+- `main.tsx` đặt `BrowserRouter basename={import.meta.env.BASE_URL}`; `vite.config.ts` dùng base `/<tên repo>/` (lấy từ `GITHUB_REPOSITORY`) khi `GITHUB_ACTIONS === 'true'`, chạy local là `/`. Trước đây base viết cứng `/footprint-app/`, nên khi repo đổi tên trang bị trắng (JS/CSS 404).
 
 ## Schema `archive.json`
 
@@ -135,7 +135,7 @@ Các section theo thứ tự, mỗi section có id dùng cho điều hướng: `
 - Ảnh gốc chuyển vào Thùng rác (`~/.Trash/<thư mục>-goc/`), không xóa vĩnh viễn.
 - Từ 2026-11-26 **toàn bộ 105 ảnh trong `public/media/` là AVIF**, không còn JPEG. 73 ảnh JPEG cũ (1600–2560px) đã được chuyển với cùng thông số: tổng `public/media` giảm từ 65 MB xuống 38 MB, không ảnh nào nặng hơn bản cũ. 12 ảnh JPEG cũ có GPS và đã từng được deploy; bản AVIF đã bỏ GPS. JPEG gốc nằm trong `~/.Trash/dau-chan-jpeg-goc/`.
 - Trình duyệt cần hỗ trợ AVIF (Chrome 85+, Firefox 93+, Safari 16.4+). Không có ảnh JPEG dự phòng.
-- GitHub Pages trả đúng `Content-Type: image/avif`; đã kiểm tra bằng bản build có base `/footprint-app/`.
+- GitHub Pages trả đúng `Content-Type: image/avif`; đã kiểm tra bằng bản build có base `/footprint-app/` (tên repo cũ).
 
 ## Checklist khi thêm một chuyến đi mới
 
