@@ -121,6 +121,7 @@ Các section theo thứ tự, mỗi section có id dùng cho điều hướng: `
 
 - `skills/figma-ui-designer`, `skills/frontend-ui-builder`: skill dành cho agent Codex (`agents/openai.yaml`), không phải code của app.
 - `src/assets/` (hero.png, react.svg, vite.svg): còn sót từ template Vite, hiện không được import.
+- `public/favicon.svg`: icon trên tab trình duyệt (thay icon Vite ngày 2026-11-29), hình tròn màu `--ink` với chữ `d.` màu `--paper`, khớp `.wordmark-symbol`.
 - `dist/` và `node_modules/` bị gitignore.
 
 ## Xử lý ảnh mới (quy ước từ 2026-11-26)
